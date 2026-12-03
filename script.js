@@ -5,7 +5,7 @@ const CIPHEREDGE_CONFIG = {
   contactEmail: "",
   // Optional: set an actual Formspree endpoint (for example https://formspree.io/f/your-id).
   // When set, the form submits to that endpoint instead of opening an email draft.
-  formEndpoint: "",
+  formEndpoint: "https://formspree.io/f/mqpbzbpe",
   instagramUrl: "",
   xUrl: ""
 };
