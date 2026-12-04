@@ -1,86 +1,59 @@
-# CipherEdge static website
+CipherEdge website
 
-This is a plain HTML, CSS and JavaScript website. It does **not** require React, Node.js, npm, a build command or a local server for the basic preview.
+A plain HTML, CSS and JavaScript site. No React, Node.js, npm or build step. It works on Cloudflare Pages exactly as before.
 
-## Open the website on your computer
+Preview on your computer
 
-1. Extract the ZIP into a normal folder.
-2. Open the `cipheredge-static-site` folder.
-3. Double-click `index.html`.
-4. It should open in Chrome, Edge or Firefox.
+Double-click index.html. It opens in Chrome, Edge or Firefox. Google Fonts (Newsreader and Inter) load from the internet; offline, the site falls back to system fonts.
 
-The Google Fonts load from the internet. If you are offline, the site will use system fallback fonts.
+Page structure
+Hero – headline, one line of explanation, two links
+Selected work – five playable video slots
+Services – three services
+Approach – three steps
+About – who CipherEdge is and who it helps
+Contact – three short FAQs and the enquiry form
+Connect the contact form (Formspree)
+In Formspree, open your form and copy its URL. It looks like https://formspree.io/f/abcd1234.
+Open script.js and find formEndpoint at the top.
+Paste the URL between the quotes:
+js
+formEndpoint: "https://formspree.io/f/abcd1234",
+Save, commit to GitHub, and Cloudflare Pages redeploys automatically.
+Send a test enquiry from the live site. Formspree may ask you to confirm your email on the first submission.
 
-## Add your 3–5 portfolio videos
+The Formspree URL is safe to keep in the file; it is designed to be public.
 
-1. Open `video-config.js` in Notepad or another text editor.
-2. Find one of the four `url: ""` fields.
-3. Paste your video URL between the quotation marks.
-4. Save the file and refresh `index.html`.
+If formEndpoint is empty, you can set contactEmail instead. The visitor's email app then opens with the enquiry filled in, and they press Send themselves.
 
-Supported URLs:
-- YouTube regular video or Unlisted URL
-- YouTube Shorts URL
-- Vimeo URL
-- Direct `.mp4` URL hosted online
+Add your videos
 
-Example:
-```js
-url: "https://www.youtube.com/watch?v=YOUR_VIDEO_ID"
-```
+Open video-config.js. There are five slots plus an optional hero video.
 
-The player is embedded directly in the portfolio card. For YouTube Unlisted videos, anyone with the website link can watch the video; do not use Unlisted for confidential client footage.
+Paste a YouTube (public or unlisted), YouTube Shorts, Vimeo or direct .mp4 link into url: "".
+Slots left empty show a quiet "Clip coming soon" frame.
+The hero video is optional. Leave its url empty and the headline simply spans the full width.
+You can change each slot's title, tag and description in the same file.
 
-## Update contact form destination
+Suggested slots: podcast clip, business/educational edit, founder content, hook and storytelling, before and after.
 
-Open `script.js` and find `CIPHEREDGE_CONFIG` near the top.
+Unlisted YouTube videos can be watched by anyone with the link. Do not use them for confidential client footage. Only show work you own or have permission to display.
 
-Option A — email draft:
-```js
-contactEmail: "your-real-business-email@example.com",
-```
-When a visitor submits the form, their email app opens with the enquiry filled in. They still need to press Send. This does not send automatically from the website.
+Social links and email
 
-Option B — Formspree:
-```js
-formEndpoint: "https://formspree.io/f/YOUR_FORM_ID",
-```
-Create a form at https://formspree.io/ and paste its endpoint. The website will POST the form data to that endpoint.
+In script.js, fill in instagramUrl, xUrl and (optionally) contactEmail. Footer links appear only when a value is set, so there are never dead links.
 
-Do not leave a fake email or endpoint in the config.
+Logo
 
-## Add social links
+favicon.svg is used as the logo in the header, footer and browser tab. If you have your official logo as an SVG or PNG, replace favicon.svg with it (keep the same file name), or tell me and I'll wire in a new file name. For the best result on the ivory background, use a version of the logo with its own dark tile, as the current file has.
 
-In `script.js`, set actual URLs in `instagramUrl` and `xUrl` when you have them. The footer currently uses labelled placeholders rather than dead links.
+Publish on Cloudflare Pages
 
-## Publish free with Cloudflare Pages
+Upload these files to the root of your GitHub repository. Framework preset: None. Build command: blank. Output directory: /. Every commit redeploys the site.
 
-The static folder can be deployed as a static site:
-
-1. Create a GitHub repository and upload the files in this folder to the repository root.
-2. Create/sign in to Cloudflare: https://dash.cloudflare.com/
-3. Open **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-4. Select the GitHub repository.
-5. Choose **None** for framework preset.
-6. Leave the build command blank.
-7. Set the build output directory to `/` or `.` (whichever the dashboard accepts for the repository root).
-8. Deploy.
-
-The generated `*.pages.dev` address will be public.
-
-## Files
-
-- `index.html` — page content and structure
-- `styles.css` — styling, responsive breakpoints and typography
-- `script.js` — navigation, animations, filters and contact form behaviour
-- `video-config.js` — easy-to-edit portfolio video details
-- `favicon.svg` — temporary CE browser icon
-
-## Brand styling
-
-- Headings: Space Grotesk
-- Body: DM Sans
-- Dark charcoal/black backgrounds
-- Restrained electric blue and violet highlights
-
-The logo shown is a temporary monogram-style placeholder, not a replacement for your official logo. Replace it with your supplied asset when you have the logo file ready.
+Files
+index.html – page content
+styles.css – design (ivory, ink, olive and stone palette; Newsreader and Inter)
+script.js – navigation, videos, contact form, footer links
+video-config.js – your video links and captions
+favicon.svg – logo and browser icon
