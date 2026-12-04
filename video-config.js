@@ -1,40 +1,58 @@
 /*
-  CIPHEREDGE PORTFOLIO VIDEO SETTINGS
-  -----------------------------------
-  Add your own video links below. Keep the quotation marks.
+  CIPHEREDGE VIDEO SETTINGS
+  -------------------------
+  Add your real video links (and optional custom thumbnails) below.
+  Keep the quotation marks.
 
-  Supported:
-  - YouTube URL (Public or Unlisted): https://www.youtube.com/watch?v=VIDEO_ID
-  - YouTube Shorts URL: https://www.youtube.com/shorts/VIDEO_ID
-  - Vimeo URL: https://vimeo.com/VIDEO_ID
-  - Direct MP4 URL: https://your-host.com/your-video.mp4
+  Supported video URLs:
+  - YouTube (Public or Unlisted): https://www.youtube.com/watch?v=VIDEO_ID
+  - YouTube Shorts: https://www.youtube.com/shorts/VIDEO_ID
+  - Vimeo: https://vimeo.com/VIDEO_ID
+  - Direct MP4: https://your-host.com/your-video.mp4
 
-  Leave url as "" to keep the concept placeholder visible.
-  These are portfolio placeholders, not published client work.
+  Optional thumbnail:
+  - Add an image path or URL (e.g. "thumbnails/clip-1.jpg") to show a real still
+    frame before the visitor clicks Play. Leave "" to embed the player directly.
 */
+
+// Optional Hero showreel or editorial still frame.
+// Leave both empty to keep the hero purely typographic.
+window.CIPHEREDGE_HERO = {
+  title: "CipherEdge showreel",
+  url: "",
+  poster: ""
+};
+
+// 5 Portfolio Video Slots
 window.CIPHEREDGE_VIDEOS = [
   {
-    title: "Executive insight / concept edit",
-    label: "PODCAST CLIP · 9:16",
-    description: "Climax-first hook and conversational pacing.",
+    title: "Podcast clipping",
+    description: "Pulling a self-contained argument from a 60-minute conversation with clean pacing and captions.",
+    thumbnail: "",
     url: ""
   },
   {
-    title: "Framework breakdown",
-    label: "BUSINESS · EDUCATIONAL",
-    description: "Complex ideas shaped into a clear micro-lesson.",
+    title: "Business & educational editing",
+    description: "Turning a detailed teaching segment into a clear, structured 45-second lesson.",
+    thumbnail: "",
     url: ""
   },
   {
-    title: "Founder narrative / concept edit",
-    label: "FOUNDER CONTENT · 9:16",
-    description: "A point of view shaped into a concise story.",
+    title: "Founder & personal brand",
+    description: "Sharpening a founder's point of view without over-editing or losing their natural delivery.",
+    thumbnail: "",
     url: ""
   },
   {
-    title: "Hook & pacing study",
-    label: "SOCIAL EDIT · 9:16",
-    description: "Opening-frame and rhythm concept exploration.",
+    title: "Hook & storytelling",
+    description: "Re-ordering the opening three seconds so the central tension lands immediately.",
+    thumbnail: "",
+    url: ""
+  },
+  {
+    title: "Before-and-after transformation",
+    description: "Side-by-side comparison of raw long-form footage and the finished vertical cut.",
+    thumbnail: "",
     url: ""
   }
 ];

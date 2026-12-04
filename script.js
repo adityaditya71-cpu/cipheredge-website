@@ -1,19 +1,19 @@
 /* CipherEdge website interactions
-   Configure your contact details and social links in the CONFIG section below. */
+   Configure your contact details and social links below. */
 const CIPHEREDGE_CONFIG = {
-  // Optional: set a real email address. Without this, the form displays a setup message.
+  // Optional: set a real business email address (shown in Contact & Footer).
   contactEmail: "",
-  // Optional: set an actual Formspree endpoint (for example https://formspree.io/f/your-id).
-  // When set, the form submits to that endpoint instead of opening an email draft.
+  // Formspree endpoint for the contact form.
   formEndpoint: "https://formspree.io/f/mqpbzbpe",
+  // Optional social links (shown in Contact & Footer when filled in).
   instagramUrl: "",
-  xUrl: ""
+  xUrl: "",
+  linkedinUrl: ""
 };
 
 document.addEventListener("DOMContentLoaded", () => {
   const menuButton = document.querySelector(".menu-toggle");
-  const nav = document.querySelector(".main-nav");
-  const backToTop = document.querySelector(".back-to-top");
+  const nav = document.getElementById("main-nav");
   const currentYear = document.getElementById("current-year");
   if (currentYear) currentYear.textContent = new Date().getFullYear();
 
@@ -25,15 +25,17 @@ document.addEventListener("DOMContentLoaded", () => {
       menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
       document.body.classList.toggle("menu-open", open);
     });
-    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      nav.classList.remove("open");
-      menuButton.setAttribute("aria-expanded", "false");
-      menuButton.setAttribute("aria-label", "Open navigation");
-      document.body.classList.remove("menu-open");
-    }));
+    nav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation");
+        document.body.classList.remove("menu-open");
+      });
+    });
   }
 
-  // Highlight the current section in the navigation
+  // Highlight active nav link
   const navLinks = [...document.querySelectorAll('.main-nav a[href^="#"]')];
   const sections = navLinks.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
   if ("IntersectionObserver" in window) {
@@ -47,98 +49,82 @@ document.addEventListener("DOMContentLoaded", () => {
     sections.forEach(section => sectionObserver.observe(section));
   }
 
-  // Subtle reveal-on-scroll animation
-  const revealItems = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    revealItems.forEach(item => revealObserver.observe(item));
-  } else {
-    revealItems.forEach(item => item.classList.add("is-visible"));
+  // Optional hero showreel / editorial image
+  const heroMedia = document.getElementById("hero-media");
+  const heroConfig = window.CIPHEREDGE_HERO;
+  if (heroMedia && heroConfig) {
+    const heroUrl = (heroConfig.url || "").trim();
+    const heroPoster = (heroConfig.poster || "").trim();
+    if (heroUrl) {
+      heroMedia.hidden = false;
+      mountVideoSlot(heroMedia, heroUrl, heroConfig.title || "CipherEdge showreel", heroPoster);
+    } else if (heroPoster) {
+      heroMedia.hidden = false;
+      const img = document.createElement("img");
+      img.src = heroPoster;
+      img.alt = heroConfig.title || "CipherEdge editing frame";
+      heroMedia.replaceChildren(img);
+    }
   }
 
-  // Portfolio filters
-  document.querySelectorAll(".filter-button").forEach(button => {
+  // Portfolio category filter
+  document.querySelectorAll(".filter-btn").forEach(button => {
     button.addEventListener("click", () => {
       const filter = button.dataset.filter;
-      document.querySelectorAll(".filter-button").forEach(item => item.classList.toggle("active", item === button));
-      document.querySelectorAll(".portfolio-card").forEach(card => {
-        card.hidden = filter !== "all" && card.dataset.category !== filter;
+      document.querySelectorAll(".filter-btn").forEach(item => item.classList.toggle("active", item === button));
+      document.querySelectorAll(".portfolio-item").forEach(item => {
+        item.hidden = filter !== "all" && item.dataset.category !== filter;
       });
     });
   });
 
-  // Render the video players configured in video-config.js.
+  // Render portfolio videos from video-config.js
   const videos = Array.isArray(window.CIPHEREDGE_VIDEOS) ? window.CIPHEREDGE_VIDEOS : [];
   document.querySelectorAll("[data-video-slot]").forEach(slot => {
     const index = Number(slot.dataset.videoSlot);
     const video = videos[index];
-    if (!video || !video.url || !video.url.trim()) return;
-    const url = video.url.trim();
-    let player;
+    if (!video) return;
 
-    const youtubeId = getYouTubeId(url);
-    const vimeoId = getVimeoId(url);
-    if (youtubeId) {
-      player = document.createElement("iframe");
-      player.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId)}`;
-      player.title = video.title || `CipherEdge portfolio video ${index + 1}`;
-      player.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-      player.referrerPolicy = "strict-origin-when-cross-origin";
-      player.allowFullscreen = true;
-      player.loading = "lazy";
-    } else if (vimeoId) {
-      player = document.createElement("iframe");
-      player.src = `https://player.vimeo.com/video/${encodeURIComponent(vimeoId)}`;
-      player.title = video.title || `CipherEdge portfolio video ${index + 1}`;
-      player.allow = "autoplay; fullscreen; picture-in-picture";
-      player.allowFullscreen = true;
-      player.loading = "lazy";
-    } else if (/\.mp4($|\?)/i.test(url)) {
-      player = document.createElement("video");
-      player.src = url;
-      player.controls = true;
-      player.playsInline = true;
-      player.preload = "metadata";
-      player.setAttribute("aria-label", video.title || `CipherEdge portfolio video ${index + 1}`);
-    } else {
-      const error = document.createElement("div");
-      error.className = "video-error";
-      error.textContent = "Unsupported video URL. Use a YouTube, Vimeo or direct .mp4 link.";
-      slot.replaceChildren(error);
-      return;
-    }
-    slot.replaceChildren(player);
-    const card = slot.closest(".portfolio-card");
-    if (card && video.title) {
-      const title = card.querySelector(".portfolio-meta h3");
+    const item = slot.closest(".portfolio-item");
+    if (item && video.title) {
+      const title = item.querySelector(".portfolio-meta h3");
       if (title) title.textContent = video.title;
     }
-    if (card && video.description) {
-      const description = card.querySelector(".portfolio-meta p");
-      if (description) description.textContent = video.description;
+    if (item && video.description) {
+      const desc = item.querySelector(".portfolio-meta p");
+      if (desc) desc.textContent = video.description;
     }
-    if (card && video.label) {
-      const label = card.querySelector(".portfolio-meta span");
-      if (label) label.textContent = video.label;
-    }
+
+    const url = (video.url || "").trim();
+    const thumb = (video.thumbnail || "").trim();
+    if (!url) return;
+
+    mountVideoSlot(slot, url, video.title || `CipherEdge video ${index + 1}`, thumb);
   });
 
-  // Back to top control
-  const updateBackToTop = () => {
-    if (backToTop) backToTop.classList.toggle("visible", window.scrollY > 600);
-  };
-  window.addEventListener("scroll", updateBackToTop, { passive: true });
-  updateBackToTop();
-  if (backToTop) backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  // Render optional email & social links in Contact and Footer
+  const contactLinks = document.getElementById("contact-links");
+  const footerLinks = document.getElementById("footer-links");
+  const extras = [];
+  if (CIPHEREDGE_CONFIG.contactEmail.trim()) {
+    extras.push({ label: CIPHEREDGE_CONFIG.contactEmail.trim(), href: `mailto:${CIPHEREDGE_CONFIG.contactEmail.trim()}`, external: false });
+  }
+  if (CIPHEREDGE_CONFIG.instagramUrl.trim()) {
+    extras.push({ label: "Instagram", href: CIPHEREDGE_CONFIG.instagramUrl.trim(), external: true });
+  }
+  if (CIPHEREDGE_CONFIG.xUrl.trim()) {
+    extras.push({ label: "X", href: CIPHEREDGE_CONFIG.xUrl.trim(), external: true });
+  }
+  if (CIPHEREDGE_CONFIG.linkedinUrl.trim()) {
+    extras.push({ label: "LinkedIn", href: CIPHEREDGE_CONFIG.linkedinUrl.trim(), external: true });
+  }
 
-  // Contact form: submit to a configured endpoint, or open a prepared email draft.
+  if (extras.length) {
+    if (contactLinks) contactLinks.replaceChildren(...extras.map(makeLink));
+    if (footerLinks) extras.forEach(item => footerLinks.appendChild(makeLink(item)));
+  }
+
+  // Contact form: submit to Formspree or fall back to mailto
   const form = document.getElementById("contact-form");
   const formMessage = document.getElementById("form-message");
   if (form) {
@@ -146,12 +132,13 @@ document.addEventListener("DOMContentLoaded", () => {
       event.preventDefault();
       if (!form.reportValidity()) return;
       const data = Object.fromEntries(new FormData(form).entries());
-      if (data.website_check) return; // Honeypot spam trap
+      if (data.website_check) return; // Honeypot spam check
       delete data.website_check;
+
       const submitButton = form.querySelector('button[type="submit"]');
       submitButton.disabled = true;
-      submitButton.textContent = "Preparing enquiry…";
-      setFormMessage("Preparing your enquiry…", "");
+      submitButton.textContent = "Sending…";
+      setFormMessage("Sending your enquiry…", "");
 
       try {
         if (CIPHEREDGE_CONFIG.formEndpoint.trim()) {
@@ -162,28 +149,100 @@ document.addEventListener("DOMContentLoaded", () => {
           });
           if (!response.ok) throw new Error(`Form service returned ${response.status}.`);
           form.reset();
-          setFormMessage("Your enquiry was submitted. Thank you for reaching out.", "success");
+          setFormMessage("Your enquiry was sent. Thank you for reaching out.", "success");
         } else if (CIPHEREDGE_CONFIG.contactEmail.trim()) {
           const subject = encodeURIComponent(`CipherEdge project enquiry — ${data.name}`);
           const body = encodeURIComponent(
-            `Name: ${data.name}\nWork email: ${data.email}\nCompany / brand: ${data.company}\nWebsite / social: ${data.link || "Not provided"}\nContent type: ${data.content}\nService: ${data.service}\n\nProject details:\n${data.message}`
+            `Name: ${data.name}\nWork email: ${data.email}\nChannel / website: ${data.link || "Not provided"}\n\nProject details:\n${data.message}`
           );
           window.location.href = `mailto:${CIPHEREDGE_CONFIG.contactEmail.trim()}?subject=${subject}&body=${body}`;
-          setFormMessage("Your email app should open with the enquiry prepared. Review it and press Send to complete the message.", "success");
+          setFormMessage("Your email app should open with the enquiry prepared.", "success");
         } else {
-          setFormMessage("The form is ready, but it is not connected yet. Add your email or a Formspree endpoint in script.js before publishing.", "error");
+          setFormMessage("The form is not connected yet. Add your Formspree endpoint in script.js.", "error");
         }
       } catch (error) {
-        setFormMessage(`We couldn't submit the form. ${error.message || "Check your form endpoint settings and try again."}`, "error");
+        setFormMessage(`We couldn't submit the form. ${error.message || "Please try again."}`, "error");
       } finally {
         submitButton.disabled = false;
-        submitButton.innerHTML = 'Send Your Project Details <span>↗</span>';
+        submitButton.textContent = "Discuss a project";
       }
     });
   }
 
-  // Activate social URLs only when real URLs are supplied in the config.
-  // Footer currently uses clearly-labelled placeholders to avoid dead links.
+  function mountVideoSlot(container, url, title, posterUrl) {
+    if (posterUrl) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "media-poster";
+      btn.setAttribute("aria-label", `Play ${title}`);
+      const img = document.createElement("img");
+      img.src = posterUrl;
+      img.alt = title;
+      img.loading = "lazy";
+      const play = document.createElement("span");
+      play.className = "media-play";
+      play.setAttribute("aria-hidden", "true");
+      play.textContent = "▶";
+      btn.append(img, play);
+      btn.addEventListener("click", () => {
+        const player = buildPlayer(url, title, true);
+        container.replaceChildren(player);
+      });
+      container.replaceChildren(btn);
+    } else {
+      container.replaceChildren(buildPlayer(url, title, false));
+    }
+  }
+
+  function buildPlayer(url, title, autoplay) {
+    const youtubeId = getYouTubeId(url);
+    const vimeoId = getVimeoId(url);
+    if (youtubeId) {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId)}${autoplay ? "?autoplay=1" : ""}`;
+      iframe.title = title;
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.allowFullscreen = true;
+      iframe.loading = "lazy";
+      return iframe;
+    }
+    if (vimeoId) {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://player.vimeo.com/video/${encodeURIComponent(vimeoId)}${autoplay ? "?autoplay=1" : ""}`;
+      iframe.title = title;
+      iframe.allow = "autoplay; fullscreen; picture-in-picture";
+      iframe.allowFullscreen = true;
+      iframe.loading = "lazy";
+      return iframe;
+    }
+    if (/\.mp4($|\?)/i.test(url)) {
+      const video = document.createElement("video");
+      video.src = url;
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      if (autoplay) video.autoplay = true;
+      video.setAttribute("aria-label", title);
+      return video;
+    }
+    const err = document.createElement("div");
+    err.className = "video-error";
+    err.textContent = "Unsupported video URL. Use a YouTube, Vimeo, or direct .mp4 link.";
+    return err;
+  }
+
+  function makeLink(item) {
+    const a = document.createElement("a");
+    a.href = item.href;
+    a.textContent = item.label;
+    if (item.external) {
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    }
+    return a;
+  }
+
   function setFormMessage(text, state) {
     if (!formMessage) return;
     formMessage.textContent = text;
@@ -203,6 +262,7 @@ function getYouTubeId(value) {
   } catch (_) {}
   return null;
 }
+
 function getVimeoId(value) {
   try {
     const url = new URL(value);

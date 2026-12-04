@@ -1,59 +1,37 @@
-CipherEdge website
+# CipherEdge Static Website
 
-A plain HTML, CSS and JavaScript site. No React, Node.js, npm or build step. It works on Cloudflare Pages exactly as before.
+Plain HTML, CSS and JavaScript static website designed for GitHub + Cloudflare Pages. No build step, framework, or Node.js required.
 
-Preview on your computer
+## Design System (Editorial Creative Studio)
 
-Double-click index.html. It opens in Chrome, Edge or Firefox. Google Fonts (Newsreader and Inter) load from the internet; offline, the site falls back to system fonts.
+* **Palette:** Warm ivory (`#F2F0E9`), Deep ink (`#171815`), Muted olive (`#77816A`), Warm stone (`#D8D4C9`)
 
-Page structure
-Hero – headline, one line of explanation, two links
-Selected work – five playable video slots
-Services – three services
-Approach – three steps
-About – who CipherEdge is and who it helps
-Contact – three short FAQs and the enquiry form
-Connect the contact form (Formspree)
-In Formspree, open your form and copy its URL. It looks like https://formspree.io/f/abcd1234.
-Open script.js and find formEndpoint at the top.
-Paste the URL between the quotes:
-js
-formEndpoint: "https://formspree.io/f/abcd1234",
-Save, commit to GitHub, and Cloudflare Pages redeploys automatically.
-Send a test enquiry from the live site. Formspree may ask you to confirm your email on the first submission.
+* **Typography:** Newsreader (headings) + Inter (body & interface)
 
-The Formspree URL is safe to keep in the file; it is designed to be public.
+* **Logo:** `favicon.svg` (metallic-silver geometric CE mark with electric-purple slash; swap this file when your final official logo asset is ready)
 
-If formEndpoint is empty, you can set contactEmail instead. The visitor's email app then opens with the enquiry filled in, and they press Send themselves.
+## Add Your 5 Portfolio Videos (and Optional Hero Reel)
 
-Add your videos
+Open `video-config.js` and paste your video URLs into the `url` fields:
 
-Open video-config.js. There are five slots plus an optional hero video.
+* YouTube regular or Unlisted URL (`https://www.youtube.com/watch?v=...`)
 
-Paste a YouTube (public or unlisted), YouTube Shorts, Vimeo or direct .mp4 link into url: "".
-Slots left empty show a quiet "Clip coming soon" frame.
-The hero video is optional. Leave its url empty and the headline simply spans the full width.
-You can change each slot's title, tag and description in the same file.
+* YouTube Shorts URL (`https://www.youtube.com/shorts/...`)
 
-Suggested slots: podcast clip, business/educational edit, founder content, hook and storytelling, before and after.
+* Vimeo URL (`https://vimeo.com/...`)
 
-Unlisted YouTube videos can be watched by anyone with the link. Do not use them for confidential client footage. Only show work you own or have permission to display.
+* Direct `.mp4` URL
 
-Social links and email
+You can also add an optional `thumbnail` image path/URL for each clip so visitors see a real frame before clicking Play, and an optional showreel or still frame in `CIPHEREDGE_HERO`.
 
-In script.js, fill in instagramUrl, xUrl and (optionally) contactEmail. Footer links appear only when a value is set, so there are never dead links.
+## Contact Form & Social Links
 
-Logo
+Open `script.js` and edit `CIPHEREDGE_CONFIG` at the top:
 
-favicon.svg is used as the logo in the header, footer and browser tab. If you have your official logo as an SVG or PNG, replace favicon.svg with it (keep the same file name), or tell me and I'll wire in a new file name. For the best result on the ivory background, use a version of the logo with its own dark tile, as the current file has.
+* `formEndpoint` is already connected to `https://formspree.io/f/mqpbzbpe`
 
-Publish on Cloudflare Pages
+* Fill in `contactEmail`, `instagramUrl`, `xUrl`, and `linkedinUrl` whenever ready—they will automatically appear in the Contact section and Footer.
 
-Upload these files to the root of your GitHub repository. Framework preset: None. Build command: blank. Output directory: /. Every commit redeploys the site.
+## Deploy via GitHub + Cloudflare Pages
 
-Files
-index.html – page content
-styles.css – design (ivory, ink, olive and stone palette; Newsreader and Inter)
-script.js – navigation, videos, contact form, footer links
-video-config.js – your video links and captions
-favicon.svg – logo and browser icon
+Upload all 6 files (`index.html`, `styles.css`, `script.js`, `video-config.js`, `favicon.svg`, `README.md`) to the root of your GitHub repository. Cloudflare Pages will detect the commit and redeploy automatically.
