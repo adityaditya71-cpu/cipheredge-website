@@ -53,6 +53,6 @@ window.CIPHEREDGE_VIDEOS = [
     title: "Before-and-after transformation",
     description: "Side-by-side comparison of raw long-form footage and the finished vertical cut.",
     thumbnail: "",
-    url: ""
+    url: "clip-5.mp4"
   }
 ];
