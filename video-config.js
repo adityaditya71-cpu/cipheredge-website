@@ -29,19 +29,19 @@ window.CIPHEREDGE_VIDEOS = [
     title: "Podcast clipping",
     description: "Pulling a self-contained argument from a 60-minute conversation with clean pacing and captions.",
     thumbnail: "",
-    url: ""
+    url: "clip-1.mp4"
   },
   {
     title: "Business & educational editing",
     description: "Turning a detailed teaching segment into a clear, structured 45-second lesson.",
     thumbnail: "",
-    url: ""
+    url: "clip-2.mp4"
   },
   {
     title: "Hook & storytelling",
     description: "Re-ordering the opening three seconds so the central tension lands immediately.",
     thumbnail: "",
-    url: ""
+    url: "clip-3.mp4"
   },
   {
     title: "Before-and-after transformation",
